@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BallotUSA | American Politics</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#17243a}
+
+header{background:#101d35;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+
+.logo{font-size:27px;font-weight:bold}
+
+.logo span{color:#ed4855}
+
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+
+.hero{background:linear-gradient(120deg,#101d35,#234c80);color:white;text-align:center;padding:75px 20px}
+
+.hero h1{font-size:45px;margin:0 0 15px}
+
+.hero p{font-size:17px;color:#dce5f2}
+
+.search{display:flex;max-width:600px;margin:30px auto;background:white;border-radius:8px;padding:6px}
+
+.search input{flex:1;min-width:0;border:0;padding:13px;font-size:16px}
+
+button{background:#d93645;color:white;border:0;padding:13px 18px;border-radius:6px;font-weight:bold;cursor:pointer}
+
+main{max-width:1100px;margin:auto;padding:35px 20px}
+
+.intro{color:#66748a;line-height:1.6}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:25px 0 40px}
+
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 14px #0000000d}
+
+.card h3{margin:12px 0}
+
+.card p{color:#68768a;line-height:1.5;font-size:14px}
+
+.card button{width:100%;margin-top:12px}
+
+.icon{font-size:30px}
+
+.quick{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 40px}
+
+.quick button{background:#e1e9f5;color:#17365e}
+
+.notice{background:#e8eef8;padding:20px;border-radius:9px;line-height:1.6;font-size:13px}
+
+footer{background:#101d35;color:#cbd5e1;text-align:center;padding:30px}
+
+@media(max-width:600px){.hero h1{font-size:34px}header{justify-content:center}nav{margin-top:12px}}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">🇺🇸 Ballot<span>USA</span></div>
+
+<nav>
+
+<a href="#research">Research</a>
+
+<a href="#elections">Elections</a>
+
+<a href="#about">About</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>American Politics. Made Clear.</h1>
+
+<p>Your destination for political research, candidates, elections and government.</p>
+
+<div class="search">
+
+<input id="searchInput" placeholder="Search any politician or political topic...">
+
+<button onclick="search()">Search</button>
+
+</div>
+
+</section>
+
+<main>
+
+<section id="research">
+
+<h2>Explore Political Research</h2>
+
+<p class="intro">Discover candidates, elected officials, government institutions and the issues shaping the United States.</p>
+
+<div class="grid">
+
+<div class="card">
+
+<div class="icon">👤</div>
+
+<h3>Candidate Research</h3>
+
+<p>Explore political candidates, backgrounds, experience and public positions.</p>
+
+<button onclick="go('US political candidates biographies and platforms')">Explore Candidates</button>
+
+</div>
+
+<div class="card">
+
+<div class="icon">🏛️</div>
+
+<h3>Congress</h3>
+
+<p>Research members of the Senate and House of Representatives.</p>
+
+<button onclick="go('current US senators and representatives official websites')">Explore Congress</button>
+
+</div>
+
+<div class="card">
+
+<div class="icon">🗳️</div>
+
+<h3>Election Center</h3>
+
+<p>Follow presidential, congressional and gubernatorial elections.</p>
+
+<button onclick="go('US election information and official election results')">Explore Elections</button>
+
+</div>
+
+<div class="card">
+
+<div class="icon">📜</div>
+
+<h3>Political Issues</h3>
+
+<p>Learn about legislation, public policy and important national debates.</p>
+
+<button onclick="go('US public policy and political issues')">Explore Issues</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="elections">
+
+<h2>American Government</h2>
+
+<p class="intro">Choose a topic to begin your research.</p>
+
+<div class="quick">
+
+<button onclick="go('2028 presidential election')">2028 Election</button>
+
+<button onclick="go('US governors')">Governors</button>
+
+<button onclick="go('US Senate')">Senate</button>
+
+<button onclick="go('US House of Representatives')">House</button>
+
+<button onclick="go('US Supreme Court')">Supreme Court</button>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2>About BallotUSA</h2>
+
+<p class="intro">BallotUSA is an independent political research project designed to make American politics easier to understand. Our goal is to help people explore candidates, elections, government and public policy.</p>
+
+<div class="notice">
+
+<strong>Transparency:</strong> Search results lead to external sources. Verify important information using official government records and original publications. BallotUSA is not affiliated with any government agency or political campaign.
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<strong>🇺🇸 BallotUSA</strong>
+
+<p>Politics. Elections. Democracy.</p>
+
+<p>Independent political research project.</p>
+
+</footer>
+
+<script>
+
+function go(q){
+
+window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+
+}
+
+function search(){
+
+let q=document.getElementById('searchInput').value.trim();
+
+if(!q){alert('Enter a search term first!');return;}
+
+go(q+' United States politics');
+
+}
+
+document.getElementById('searchInput').addEventListener('keydown',function(e){ 
+
+if(e.key==='Enter')search();
+
+});
+
+</script>
+
+</body>
+
+</html>
